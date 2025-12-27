@@ -1,0 +1,162 @@
+{
+  "name": "ai-code-review",
+  "displayName": "AI Code Review",
+  "description": "AI-powered code review for uncommitted Git changes with support for multiple AI providers",
+  "version": "1.0.0",
+  "publisher": "pujan-modha",
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "Other",
+    "Linters"
+  ],
+  "keywords": [
+    "code review",
+    "AI",
+    "git",
+    "anthropic",
+    "openai",
+    "gemini",
+    "claude",
+    "gpt",
+    "code quality"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiCodeReview",
+          "title": "AI Code Review",
+          "icon": "$(code)"
+        }
+      ]
+    },
+    "views": {
+      "aiCodeReview": [
+        {
+          "type": "webview",
+          "id": "aiCodeReview.sidebar",
+          "name": "Review"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aiCodeReview.reviewChanges",
+        "title": "AI Code Review: Review Uncommitted Changes",
+        "icon": "$(play)"
+      },
+      {
+        "command": "aiCodeReview.setApiKey",
+        "title": "AI Code Review: Set API Key"
+      },
+      {
+        "command": "aiCodeReview.clearApiKey",
+        "title": "AI Code Review: Clear API Key"
+      },
+      {
+        "command": "aiCodeReview.setProvider",
+        "title": "AI Code Review: Set Provider"
+      },
+      {
+        "command": "aiCodeReview.setModel",
+        "title": "AI Code Review: Set Model"
+      },
+      {
+        "command": "aiCodeReview.refresh",
+        "title": "AI Code Review: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "aiCodeReview.reviewChanges",
+          "when": "view == aiCodeReview.sidebar",
+          "group": "navigation"
+        },
+        {
+          "command": "aiCodeReview.refresh",
+          "when": "view == aiCodeReview.sidebar",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Code Review",
+      "properties": {
+        "aiCodeReview.provider": {
+          "type": "string",
+          "default": "anthropic",
+          "enum": [
+            "openai",
+            "anthropic",
+            "google"
+          ],
+          "enumDescriptions": [
+            "OpenAI (GPT-4o, GPT-4, etc.)",
+            "Anthropic (Claude Sonnet, Claude Haiku, etc.)",
+            "Google (Gemini Pro, Gemini Flash, etc.)"
+          ],
+          "description": "Select the AI provider to use for code reviews"
+        },
+        "aiCodeReview.model": {
+          "type": "string",
+          "default": "claude-sonnet-4-20250514",
+          "description": "Model name to use (e.g., claude-sonnet-4-20250514, gpt-4o-mini, gemini-2.0-flash)"
+        },
+        "aiCodeReview.customEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Custom API endpoint URL (leave empty to use default provider endpoints)"
+        },
+        "aiCodeReview.maxTokens": {
+          "type": "number",
+          "default": 4096,
+          "minimum": 100,
+          "maximum": 100000,
+          "description": "Maximum tokens for AI response"
+        },
+        "aiCodeReview.temperature": {
+          "type": "number",
+          "default": 0.3,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Temperature for AI response (0 = deterministic, higher = more creative)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "npm run compile",
+    "package": "vsce package",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "@types/vscode": "^1.107.0",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.27.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "marked": "^17.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pujan-modha/code-review"
+  },
+  "license": "MIT"
+}
